@@ -1,4 +1,6 @@
 ---
+import { getImage } from 'astro:assets';
+import brandSource from '../assets/brand.png';
 import ProjectCard from '../components/ProjectCard.astro';
 import { categories, featuredProjects, portfolio, profile } from '../data/portfolio';
 import fontUrl from '../assets/manrope-latin.woff2?url';
@@ -9,7 +11,7 @@ const local = (path: string) => `${base}/${path}`;
 const canonical = new URL(local(''), Astro.site);
 const title = 'Ahmed Elghareeb | Flutter & Mobile Developer';
 const description = 'Ahmed Ashraf Elghareeb is a Flutter and mobile developer in Egypt. Explore production iOS and Android work in fintech, logistics, ride-hailing, and education.';
-const logo = local('icons/ae-v3-192.png');
+const brand = await getImage({ src: brandSource, width: 34, height: 34, densities: [1, 2, 3], format: 'webp', quality: 90 });
 const socialImage = new URL(local('icons/ae-v3-512.png'), Astro.site);
 const words = portfolio.name.split(' ');
 const lastName = words.pop();
@@ -54,7 +56,7 @@ const navigation = [
     <header class="topbar">
       <div class="wrap topbar__inner">
         <a href="#top" class="brand" aria-label={`${shortName}, home`}>
-          <img src={logo} width="34" height="34" alt="" decoding="async" />
+          <img src={brand.src} srcset={brand.srcSet.attribute} width="34" height="34" alt="" decoding="async" />
           <span>{shortName}</span>
         </a>
         <nav class="desktop-nav" aria-label="Primary navigation">

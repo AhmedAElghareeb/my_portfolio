@@ -31,6 +31,17 @@ const images = featured ? paths.map((path) => {
   if (!source) throw new Error(`Missing portfolio asset: ${path}`);
   return { source, alt: captions[path.split('/').at(-1)!] ?? `${project.title} app screenshot` };
 }) : [];
+// Screenshot width follows the frame height (84% of the media panel) and each image's ratio.
+// Headroom over an exact fit keeps thin UI lines sharp, more so on high-density screens.
+const frameSizes = (source: ImageMetadata) => {
+  if (!project.screenshots.length) return '140px';
+  const [min, fluid, max] = position < 2 ? [208, 29, 384] : [192, 25, 320];
+  const slot = (headroom: number) => {
+    const ratio = (headroom * 0.84 * source.width) / source.height;
+    return `clamp(${Math.ceil(min * ratio)}px, ${(fluid * ratio).toFixed(2)}vw, ${Math.ceil(max * ratio)}px)`;
+  };
+  return `(max-resolution: 1.25dppx) ${slot(1.3)}, ${slot(1.8)}`;
+};
 const id = `${featured ? 'featured' : 'project'}-${project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')}`;
 const hasDetails = Boolean(project.features.length || (project.contribution && !featured));
 ---
@@ -44,8 +55,8 @@ const hasDetails = Boolean(project.features.length || (project.contribution && !
         {images.map(({ source, alt }) => (
           <Image src={source} alt={alt} format="webp" quality={85}
             width={source.width} height={source.height}
-            widths={[...new Set([Math.min(144, source.width), Math.min(220, source.width), source.width])]}
-            sizes={project.screenshots.length ? '(max-width: 480px) 126px, (max-width: 800px) 164px, 214px' : '140px'}
+            widths={[144, 192, 220, 288, 336].filter((width) => width < source.width).concat(source.width)}
+            sizes={frameSizes(source)}
             loading="lazy" decoding="async" />
         ))}
       </div>

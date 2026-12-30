@@ -67,3 +67,13 @@ test('client enhancement is small and the document has no hydrated UI', () => {
   }
   assert.ok(bytes > 0 && bytes <= 6_000, `${bytes} client JavaScript bytes`);
 });
+
+test('images are sized for their slot and the mobile menu closes from outside', () => {
+  const images = [...html.matchAll(/<img\b[^>]*>/g)].map((entry) => entry[0]);
+  assert.match(images[0], /srcset="[^"]* 2x/, 'brand logo offers high-density candidates');
+  assert.doesNotMatch(images[0], /ae-v3-192/);
+  const screenshots = images.filter((image) => /sizes="\(max-resolution/.test(image));
+  assert.equal(screenshots.length, 8 - images.filter((image) => /sizes="140px"/.test(image)).length);
+  const source = readFileSync(new URL('../src/scripts/portfolio.ts', import.meta.url), 'utf8');
+  for (const type of ['pointerdown', 'focusout']) assert.ok(source.includes(`addEventListener('${type}'`), type);
+});

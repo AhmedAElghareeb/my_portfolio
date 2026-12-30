@@ -59,6 +59,13 @@ const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');
 menu?.addEventListener('click', (event) => {
   if ((event.target as Element).closest('a')) menu.open = false;
 });
+document.addEventListener('pointerdown', (event) => {
+  if (menu?.open && !menu.contains(event.target as Node)) menu.open = false;
+});
+menu?.addEventListener('focusout', (event) => {
+  const next = event.relatedTarget as Node | null;
+  if (next && !menu.contains(next)) menu.open = false;
+});
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape' || !menu?.open) return;
   menu.open = false;

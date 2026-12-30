@@ -1,12 +1,12 @@
 # Portfolio Pages release and rollback
 
-GitHub Pages serves `https://ahmedaelghareeb.github.io/my_portfolio/`. The approved Astro source is `a04e7700358e1e0e86c8a4acd2f385b8089b8eca`. The `astro-production` release branch starts at that exact commit. The workflow file on the default branch registers the manual dispatch.
+GitHub Pages serves `https://ahmedaelghareeb.github.io/my_portfolio/`. Releases are published from `master`. The first Astro release was published from `a04e7700358e1e0e86c8a4acd2f385b8089b8eca` on `astro-production`, which is no longer the release branch.
 
 ## Publish Astro
 
 1. Keep **Settings → Pages → Source** set to **GitHub Actions** for Astro. This makes changes to the old `gh-pages` branch independent of production.
-2. Allow the `astro-production` branch in the `github-pages` environment and set the repository Actions variable `ASTRO_PAGES_APPROVED` to `true` for the approved release.
-3. In **Actions → Astro portfolio artifact → Run workflow**, select `astro-production` and enable **Publish**. Verify the run checks out the approved commit, passes its build and tests, and finishes the publish job.
+2. Allow the `master` branch in the `github-pages` environment and set the repository Actions variable `ASTRO_PAGES_APPROVED` to `true` for the approved release.
+3. In **Actions → Astro portfolio artifact → Run workflow**, select `master` and enable **Publish**. Verify the run checks out the intended `master` commit, passes its build and tests, and finishes the publish job.
 4. In a fresh browser, check the deployed landing page, navigation, projects, images, and AE icon under `/my_portfolio/`.
 
 ## Restore Flutter

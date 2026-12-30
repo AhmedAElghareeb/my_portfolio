@@ -18,8 +18,8 @@ The Hero and project content are included in the initial HTML. Responsive WebP i
 
 ## Repository layout
 
-- [`astro/`](https://github.com/AhmedAElghareeb/my_portfolio/tree/astro-production/astro) on `astro-production` contains the production site.
-- [`assets/projects/`](https://github.com/AhmedAElghareeb/my_portfolio/tree/astro-production/assets/projects) contains project artwork used by the Astro build.
+- [`astro/`](astro/) contains the production site.
+- [`assets/projects/`](assets/projects/) contains project artwork used by the Astro build.
 - [`lib/`](lib/) and [`web/`](web/) preserve the original Flutter Web implementation for reference.
 
 ## Run locally
@@ -27,7 +27,6 @@ The Hero and project content are included in the initial HTML. Responsive WebP i
 Use Node.js **22.12 or later**. Clone this repository, then run the following from the repository root.
 
 ```sh
-git switch astro-production
 cd astro
 npm ci
 npm run dev
@@ -46,4 +45,4 @@ The build writes to `astro/dist/`. Preview it locally with `npm run preview` and
 
 ## Deployment
 
-GitHub Actions publishes the Astro build from `astro-production` to GitHub Pages under **`/my_portfolio/`**. The repository retains the previous Flutter release for rollback. See the [Pages workflow](.github/workflows/astro-pages.yml), [workflow runs](https://github.com/AhmedAElghareeb/my_portfolio/actions/workflows/astro-pages.yml), and [release and rollback runbook](ASTRO-PAGES-RELEASE.md).
+GitHub Actions builds and tests Astro changes pushed to `master`. Publishing to GitHub Pages under **`/my_portfolio/`** is a manual workflow run from `master`. The repository retains the previous Flutter release for rollback. See the [Pages workflow](.github/workflows/astro-pages.yml), [workflow runs](https://github.com/AhmedAElghareeb/my_portfolio/actions/workflows/astro-pages.yml), and [release and rollback runbook](ASTRO-PAGES-RELEASE.md).

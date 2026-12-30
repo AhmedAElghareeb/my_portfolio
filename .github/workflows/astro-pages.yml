@@ -2,12 +2,12 @@ name: Astro portfolio artifact
 
 on:
   push:
-    branches: [experiment/astro-portfolio, astro-production]
+    branches: [master]
     paths: [astro/**, assets/projects/**, .github/workflows/astro-pages.yml]
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish the separately approved release branch to GitHub Pages
+        description: Publish master to GitHub Pages
         type: boolean
         default: false
 
@@ -37,7 +37,7 @@ jobs:
           path: astro/dist
 
   publish:
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/astro-production' && vars.ASTRO_PAGES_APPROVED == 'true'
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/master' && vars.ASTRO_PAGES_APPROVED == 'true'
     needs: build
     runs-on: ubuntu-latest
     concurrency:

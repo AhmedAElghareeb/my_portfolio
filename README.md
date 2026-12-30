@@ -45,4 +45,4 @@ The build writes to `astro/dist/`. Preview it locally with `npm run preview` and
 
 ## Deployment
 
-GitHub Actions builds and tests Astro changes pushed to `master`. Publishing to GitHub Pages under **`/my_portfolio/`** is a manual workflow run from `master`. The repository retains the previous Flutter release for rollback. See the [Pages workflow](.github/workflows/astro-pages.yml), [workflow runs](https://github.com/AhmedAElghareeb/my_portfolio/actions/workflows/astro-pages.yml), and [release and rollback runbook](ASTRO-PAGES-RELEASE.md).
+GitHub Actions builds and tests Astro changes pushed to `master`, then publishes them to GitHub Pages under **`/my_portfolio/`** when the tests pass. The repository retains the previous Flutter release for rollback. See the [Pages workflow](.github/workflows/astro-pages.yml), [workflow runs](https://github.com/AhmedAElghareeb/my_portfolio/actions/workflows/astro-pages.yml), and [release and rollback runbook](ASTRO-PAGES-RELEASE.md).

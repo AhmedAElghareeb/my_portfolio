@@ -5,8 +5,8 @@ GitHub Pages serves `https://ahmedaelghareeb.github.io/my_portfolio/`. Releases 
 ## Publish Astro
 
 1. Keep **Settings → Pages → Source** set to **GitHub Actions** for Astro. This makes changes to the old `gh-pages` branch independent of production.
-2. Allow the `master` branch in the `github-pages` environment and set the repository Actions variable `ASTRO_PAGES_APPROVED` to `true` for the approved release.
-3. In **Actions → Astro portfolio artifact → Run workflow**, select `master` and enable **Publish**. Verify the run checks out the intended `master` commit, passes its build and tests, and finishes the publish job.
+2. Allow the `master` branch in the `github-pages` environment and keep the repository Actions variable `ASTRO_PAGES_APPROVED` set to `true`. Any other value stops publishing.
+3. Push to `master`. Changes to the site, its project artwork, or the workflow publish automatically after the build and tests pass. To republish without a change, use **Actions → Astro portfolio artifact → Run workflow**, select `master`, and enable **Publish**. Verify the run checks out the intended `master` commit, passes its build and tests, and finishes the publish job.
 4. In a fresh browser, check the deployed landing page, navigation, projects, images, and AE icon under `/my_portfolio/`.
 
 ## Restore Flutter

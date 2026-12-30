@@ -37,7 +37,7 @@ jobs:
           path: astro/dist
 
   publish:
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/master' && vars.ASTRO_PAGES_APPROVED == 'true'
+    if: github.ref == 'refs/heads/master' && vars.ASTRO_PAGES_APPROVED == 'true' && (github.event_name == 'push' || inputs.publish)
     needs: build
     runs-on: ubuntu-latest
     concurrency:

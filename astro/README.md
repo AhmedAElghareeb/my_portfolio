@@ -25,4 +25,4 @@ Open [the local preview](http://localhost:4321/my_portfolio/). The static output
 
 ## Publishing and rollback
 
-Pushes to `master` that change the site build and test it. Publishing is a manual workflow run from `master`. See the [release and rollback runbook](../ASTRO-PAGES-RELEASE.md).
+Pushes to `master` that change the site build, test, and publish it automatically. See the [release and rollback runbook](../ASTRO-PAGES-RELEASE.md).

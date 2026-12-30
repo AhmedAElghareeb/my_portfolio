@@ -119,6 +119,8 @@ p { color: var(--muted); }
 .hero__intro { margin-block: 1.45rem 1.75rem; max-inline-size: 35rem; font-size: clamp(1rem, 1.46vw, 1.13rem); }
 .actions { display: flex; flex-wrap: wrap; gap: .62rem; }
 .button { display: inline-flex; max-inline-size: 100%; min-block-size: 48px; align-items: center; justify-content: center; gap: .8em; padding: .62rem 1rem; color: var(--ink); border: 1px solid var(--control-line); border-radius: 10px; text-decoration: none; text-align: center; font-size: .89rem; font-weight: 800; line-height: 1.4; transition: background-color .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease); }
+/* Manrope's Latin subset has no diagonal arrow. Naming the fallback Windows already picks skips a slow system font search. */
+.button span, .store-link span { font-family: Manrope, 'Segoe UI Symbol', system-ui, sans-serif; }
 .button:hover { background: rgb(var(--accent-rgb) / .09); }
 .button--main { color: var(--button-ink); background: var(--button-fill); border-color: transparent; }
 .button--main:hover { background: color-mix(in srgb, var(--button-fill) 88%, var(--canvas)); }
